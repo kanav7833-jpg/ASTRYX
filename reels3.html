@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ASTRYX Reels</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;padding:14px;background:linear-gradient(180deg,rgba(0,0,0,.8),transparent)}
+#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.reel{height:100dvh;scroll-snap-align:start;position:relative;overflow:hidden;background:#111}
+.reel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.reel video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
+.bigText{position:absolute;top:28%;left:14px;right:14px;z-index:3;text-align:center;font-size:26px;font-weight:900;line-height:1.4;text-shadow:0 3px 12px rgba(0,0,0,.9)}
+.num{position:absolute;top:70px;left:14px;z-index:20;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:20px;font-size:12px}
+.rightBar{position:absolute;right:10px;bottom:100px;z-index:20;display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center}
+.rightBar .act{font-size:30px;line-height:1.1;text-shadow:0 2px 8px #000}
+.rightBar .act span{font-size:12px;display:block}
+.rightBar .av{width:46px;height:46px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(0,0,0,.4)}
+.bottomInfo{position:absolute;left:12px;right:70px;bottom:95px;z-index:20;text-shadow:0 2px 8px #000}
+.bottomInfo b{font-size:16px}
+.followBtn{border:1px solid #fff;padding:5px
