@@ -2,109 +2,77 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>ASTRYX RUNNER - Boy</title>
+<title>ASTRYX RUNNER</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;touch-action:none}
 body{background:#0a0a1a;color:#fff;overflow:hidden}
-#top{display:flex;justify-content:space-between;padding:10px 14px;background:#111126}
-#top b{font-size:16px} #coin{color:#facc15}
+#top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:linear-gradient(90deg,#7c3aed,#db2777);font-weight:800}
 #wrap{position:relative;width:100%;max-width:480px;margin:0 auto}
-canvas{width:100%;height:calc(100vh - 110px);display:block;background:#87CEEB}
-#ctrl{display:flex;justify-content:center;gap:10px;padding:10px;background:#111126}
-#ctrl button{flex:1;max-width:110px;padding:14px 0;font-size:20px;border:0;border-radius:12px;background:#a855f7;color:#fff}
-#ctrl button:active{background:#ec4899}
-#over{position:absolute;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:20px}
-#over h1{font-size:30px;color:#facc15}
-#over button{padding:14px 28px;font-size:18px;border:0;border-radius:25px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff}
-.hint{font-size:12px;opacity:.7;text-align:center;padding:4px}
+canvas{width:100%;height:calc(100vh - 112px);display:block}
+#ctrl{display:flex;gap:8px;padding:10px;background:#111126}
+#ctrl button{flex:1;padding:15px 0;font-size:20px;border:0;border-radius:14px;background:#fff;color:#111;font-weight:900;box-shadow:0 4px 0 #999}
+#ctrl button:active{transform:translateY(3px);box-shadow:none}
+#over{position:absolute;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:20px}
+#over h1{font-size:34px;color:#facc15}
+#over button{padding:15px 30px;font-size:19px;border:0;border-radius:30px;background:#22c55e;color:#fff;font-weight:900}
+.hint{font-size:11px;opacity:.7;text-align:center;padding:4px}
 </style>
 </head>
 <body>
-<div id="top"><b>🏃 ASTRYX RUNNER</b><b>🪙 <span id="coin">0</span> &nbsp; ⭐ <span id="score">0</span></b><b>🏆 <span id="best">0</span></b></div>
+<div id="top"><span>🏃 ASTRYX RUNNER</span><span>🪙 <span id="coin">0</span> ⭐ <span id="score">0</span></span><span>🏆 <span id="best">0</span></span></div>
 <div id="wrap">
 <canvas id="game" width="420" height="640"></canvas>
-<div id="over"><h1>GAME OVER</h1><p id="final" style="font-size:18px"></p><p>💪 Bodyguard ne pakad liya!</p><button onclick="start()">▶ FIR SE KHELO</button></div>
+<div id="over"><h1>GAME OVER</h1><p id="final" style="font-size:17px"></p><p>💪 Bodyguard ne pakad liya!</p><button onclick="start()">▶ FIR SE KHELO</button></div>
 </div>
-<div class="hint">📱 Swipe: Left / Right / Up (Jump) / Down (Roll) &nbsp; | &nbsp; ⌨️ A/D/W/S ya Arrow Keys</div>
-<div id="ctrl"><button onclick="move(-1)">◀</button><button onclick="jump()">⬆ JUMP</button><button onclick="roll()">⬇ ROLL</button><button onclick="move(1)">▶</button></div>
+<div class="hint">Swipe Up=Jump | Down=Roll | Left/Right=Side</div>
+<div id="ctrl"><button onclick="move(-1)">◀</button><button onclick="jump()">⬆</button><button onclick="roll()">⬇</button><button onclick="move(1)">▶</button></div>
 <script>
 const cv=document.getElementById('game'), ctx=cv.getContext('2d');
-let lane=1, py=0, vy=0, rolling=0, jumping=false, score=0, coins=0, speed=6, objs=[], gameOver=false, runCycle=0, best=parseInt(localStorage.getItem('astryx_best')||'0');
+let lane=1, py=0, vy=0, rolling=0, jumping=false, score=0, coins=0, speed=7, objs=[], gameOver=false, run=0, roadY=0, clouds=[], best=parseInt(localStorage.getItem('astryx_best')||'0');
 document.getElementById('best').innerText=best;
-let px = ()=> 70+lane*140;
-function start(){lane=1;py=0;vy=0;rolling=0;score=0;coins=0;speed=6;objs=[];gameOver=false;document.getElementById('over').style.display='none';}
+for(let i=0;i<4;i++) clouds.push({x:Math.random()*400,y:20+Math.random()*80,s:0.6+Math.random()*0.8});
+let px=()=>70+lane*140;
+function start(){lane=1;py=0;vy=0;rolling=0;score=0;coins=0;speed=7;objs=[];gameOver=false;document.getElementById('over').style.display='none';}
 function move(d){if(gameOver)return; lane=Math.max(0,Math.min(2,lane+d));}
-function jump(){if(gameOver||jumping)return; jumping=true; vy=16;}
-function roll(){if(gameOver)return; rolling=28;}
-function spawn(){
-  let type=Math.random();
-  let l=Math.floor(Math.random()*3);
-  if(type<0.38) objs.push({type:'coin',lane:l,y:-30, x:70+l*140});
-  else if(type<0.60) objs.push({type:'bar',lane:l,y:-40, x:70+l*140});
-  else if(type<0.78) objs.push({type:'train',lane:l,y:-120, x:70+l*140});
-  else objs.push({type:'lowbar',lane:l,y:-40, x:70+l*140});
-}
+function jump(){if(gameOver||jumping)return; jumping=true; vy=17;}
+function roll(){if(gameOver)return; rolling=30;}
+function spawn(){let t=Math.random(), l=Math.floor(Math.random()*3); if(t<0.4) objs.push({type:'coin',lane:l,y:-30,x:70+l*140}); else if(t<0.62) objs.push({type:'bar',lane:l,y:-40,x:70+l*140}); else if(t<0.82) objs.push({type:'train',lane:l,y:-120,x:70+l*140}); else objs.push({type:'lowbar',lane:l,y:-40,x:70+l*140});}
 let tick=0;
-function drawBoy(x,y){
-  runCycle+=0.25;
-  let legSwing=Math.sin(runCycle)*10;
-  let isRoll=rolling>0;
-  ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(x,500,28,8,0,0,7); ctx.fill();
-  let h = isRoll? 30 : 62;
-  let topY = 500 - py - h;
-  ctx.strokeStyle='#1e3a8a'; ctx.lineWidth=10; ctx.lineCap='round';
-  if(isRoll){
-    ctx.beginPath(); ctx.moveTo(x-8,500-py); ctx.lineTo(x+18,500-py); ctx.stroke();
-  } else {
-    ctx.beginPath(); ctx.moveTo(x,500-py-30); ctx.lineTo(x-10+legSwing,500-py); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x,500-py-30); ctx.lineTo(x+10-legSwing,500-py); ctx.stroke();
-  }
-  ctx.fillStyle='#2563eb'; ctx.fillRect(x-14, topY+18, 28, 32);
-  ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(x, topY+10, 13, 0, 7); ctx.fill();
-  ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(x, topY+5, 13, Math.PI, 0); ctx.fill();
-  ctx.strokeStyle='#fbbf24'; ctx.lineWidth=7;
-  ctx.beginPath(); ctx.moveTo(x-12,topY+22); ctx.lineTo(x-18-legSwing,topY+38); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x+12,topY+22); ctx.lineTo(x+18+legSwing,topY+38); ctx.stroke();
-  ctx.fillStyle='#ef4444'; ctx.fillRect(x-14, topY-2, 28, 6);
-}
-function drawGuard(x,y){
-  ctx.fillStyle='rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(x,540,34,8,0,0,7); ctx.fill();
-  ctx.fillStyle='#111'; ctx.fillRect(x-20,470,40,50);
-  ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(x,460,14,0,7); ctx.fill();
-  ctx.fillStyle='#000'; ctx.fillRect(x-16,452,32,6);
-  ctx.font='bold 9px Arial'; ctx.fillStyle='#fff'; ctx.fillText('BODYGUARD',x-26,534);
-  ctx.strokeStyle='#000'; ctx.lineWidth=10;
-  ctx.beginPath(); ctx.moveTo(x-8,520); ctx.lineTo(x-12,540); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x+8,520); ctx.lineTo(x+12,540); ctx.stroke();
-}
-function drawDog(x,y){
-  ctx.fillStyle='#fff'; ctx.font='28px Arial'; ctx.fillText('🐕',x-14,y);
-}
 function loop(){
   requestAnimationFrame(loop);
   if(gameOver) return;
-  let grad=ctx.createLinearGradient(0,0,0,640);
-  grad.addColorStop(0,'#7dd3fc'); grad.addColorStop(0.45,'#a5f3fc'); grad.addColorStop(0.45,'#1f2937'); grad.addColorStop(1,'#111827');
-  ctx.fillStyle=grad; ctx.fillRect(0,0,420,640);
-  ctx.fillStyle='#0f172a'; 
-  for(let i=0;i<6;i++){ let bx=(i*90 - (score%90)); ctx.fillRect(bx,80,60,180); ctx.fillStyle='#1e293b'; ctx.fillRect(bx+10,90,12,12); ctx.fillRect(bx+35,110,12,12); ctx.fillStyle='#0f172a'; }
-  for(let i=0;i<3;i++){ ctx.fillStyle=i%2?'#374151':'#4b5563'; ctx.fillRect(i*140,260,140,380); }
-  ctx.strokeStyle='#facc15'; ctx.setLineDash([14,14]); ctx.lineWidth=3;
-  ctx.beginPath(); ctx.moveTo(140,260); ctx.lineTo(140,640); ctx.moveTo(280,260); ctx.lineTo(280,640); ctx.stroke(); ctx.setLineDash([]);
+  run+=0.35; roadY=(roadY+speed)%80;
+  // SKY
+  let g=ctx.createLinearGradient(0,0,0,640); g.addColorStop(0,'#38bdf8'); g.addColorStop(0.35,'#bae6fd'); g.addColorStop(0.35,'#334155'); g.addColorStop(1,'#0f172a');
+  ctx.fillStyle=g; ctx.fillRect(0,0,420,640);
+  // SUN
+  ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(350,55,28,0,7); ctx.fill();
+  ctx.fillStyle='rgba(253,224,71,.3)'; ctx.beginPath(); ctx.arc(350,55,42,0,7); ctx.fill();
+  // CLOUDS
+  ctx.fillStyle='rgba(255,255,255,.95)';
+  clouds.forEach(c=>{ c.x-=0.6; if(c.x<-80) c.x=430; ctx.font=(30*c.s)+'px Arial'; ctx.fillText('☁️',c.x,c.y); });
+  // BUILDINGS
+  for(let i=0;i<5;i++){ let bx=i*90 - (score*0.3%90); let bh=90+((i*37)%70); ctx.fillStyle=i%2?'#1e293b':'#334155'; ctx.fillRect(bx, 230-bh, 70, bh); ctx.fillStyle='#facc15'; for(let wx=0;wx<3;wx++) for(let wy=0;wy<3;wy++) ctx.fillRect(bx+8+wx*20, 240-bh+wy*22, 10, 12); }
+  // ROAD
+  for(let i=0;i<3;i++){ ctx.fillStyle=i%2?'#475569':'#64748b'; ctx.fillRect(i*140,240,140,400); }
+  ctx.fillStyle='#f8fafc'; ctx.fillRect(0,235,420,6);
+  // ROAD LINES - tez peeche bhagti hui
+  ctx.fillStyle='#facc15';
+  for(let i=0;i<2;i++){ ctx.fillRect(136, 240+((i*80+roadY)%480), 8, 40); ctx.fillRect(276, 240+((i*80+roadY+40)%480), 8, 40); }
+  ctx.fillStyle='rgba(255,255,255,.15)'; for(let i=0;i<4;i++) ctx.fillRect(10, 260+((i*130+roadY*1.5)%500), 40, 4);
   tick++; if(tick%55==0) spawn();
-  speed=6+score/800;
+  speed=7+score/700;
   if(jumping){ py+=vy; vy-=1.1; if(py<=0){py=0;jumping=false;} }
   if(rolling>0) rolling--;
   score++;
   objs.forEach(o=>{
-    o.y+=speed;
-    let ox=o.x, oy=o.y;
-    if(o.type=='coin'){ ctx.font='26px Arial'; ctx.fillText('🪙',ox-14,oy); }
-    if(o.type=='bar'){ ctx.fillStyle='#dc2626'; ctx.fillRect(ox-55,oy-16,110,32); ctx.fillStyle='#fff'; ctx.font='bold 12px Arial'; ctx.fillText('BARRIER',ox-28,oy+4); }
-    if(o.type=='lowbar'){ ctx.fillStyle='#f59e0b'; ctx.fillRect(ox-55,oy-38,110,14); ctx.fillStyle='#111'; ctx.font='bold 11px Arial'; ctx.fillText('ROLL! ⬇',ox-24,oy-28); ctx.fillRect(ox-55,oy+10,110,6); }
-    if(o.type=='train'){ ctx.fillStyle='#111827'; ctx.fillRect(ox-60,oy-70,120,150); ctx.fillStyle='#22d3ee'; ctx.fillRect(ox-50,oy-55,100,30); ctx.fillStyle='#fff'; ctx.font='bold 13px Arial'; ctx.fillText('TRAIN',ox-24,oy+30); ctx.fillStyle='#facc15'; ctx.fillRect(ox-60,oy+70,120,8); }
+    o.y+=speed; let ox=o.x, oy=o.y;
+    if(o.type=='coin'){ ctx.font='34px Arial'; ctx.fillText('🪙',ox-17,oy+10); ctx.fillStyle='rgba(250,204,21,.3)'; ctx.beginPath(); ctx.arc(ox,oy,24,0,7); ctx.fill(); }
+    if(o.type=='bar'){ ctx.fillStyle='#ef4444'; ctx.fillRect(ox-60,oy-18,120,36); ctx.fillStyle='#fff'; ctx.fillRect(ox-60,oy-18,120,6); ctx.font='bold 14px Arial'; ctx.fillStyle='#fff'; ctx.fillText('🚧 BARRIER',ox-48,oy+5); }
+    if(o.type=='lowbar'){ ctx.fillStyle='#f59e0b'; ctx.fillRect(ox-60,oy-42,120,16); ctx.fillStyle='#111'; ctx.font='bold 13px Arial'; ctx.fillText('⬇ ROLL KARO',ox-44,oy-30); ctx.fillStyle='#f59e0b'; ctx.fillRect(ox-60,oy+12,120,8); }
+    if(o.type=='train'){ ctx.fillStyle='#0f172a'; ctx.fillRect(ox-65,oy-80,130,170); ctx.fillStyle='#22d3ee'; ctx.fillRect(ox-55,oy-65,110,34); ctx.fillStyle='#fff'; ctx.font='bold 15px Arial'; ctx.fillText('🚆 TRAIN',ox-38,oy+20); ctx.fillStyle='#facc15'; ctx.fillRect(ox-65,oy+80,130,10); }
     let bx=px(), by=500-py;
-    if(Math.abs(o.x-bx)<52 && Math.abs(o.y-by)<42){
+    if(Math.abs(o.x-bx)<54 && Math.abs(o.y-by)<44){
       if(o.type=='coin'){ coins++; score+=30; o.y=9999; document.getElementById('coin').innerText=coins; }
       else if(o.type=='train'){ if(py<60) gameOver=true; }
       else if(o.type=='bar'){ if(py<28) gameOver=true; }
@@ -112,29 +80,31 @@ function loop(){
     }
   });
   objs=objs.filter(o=>o.y<700);
-  drawBoy(px(), 500-py);
-  drawGuard(px(), 500);
-  drawDog(px()+42, 545);
+  // BOY - ab bada emoji, daudta hua
+  let bob = Math.abs(Math.sin(run))*7;
+  let boyY = 500 - py - bob;
+  ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(px(),504,32,8,0,0,7); ctx.fill();
+  ctx.font='58px Arial';
+  if(rolling>0){ ctx.fillText('🤸', px()-29, 500-py+8); }
+  else if(jumping){ ctx.fillText('🦸', px()-29, 500-py); }
+  else { ctx.fillText(run%1<0.5?'🏃‍♂️':'🏃‍♂️', px()-29, boyY); }
+  // Name tag
+  ctx.fillStyle='#fff'; ctx.font='bold 11px Arial'; ctx.fillText('ASTRYX', px()-22, boyY-48);
+  // BODYGUARD - bada aur gussa
+  ctx.font='52px Arial'; ctx.fillText('🏃‍♂️‍➡️', px()-48, 552);
+  ctx.fillStyle='#000'; ctx.font='bold 9px Arial'; ctx.fillText('BODYGUARD', px()-52, 568);
+  // DOG
+  ctx.font='32px Arial'; ctx.fillText('🐕', px()+40, 552);
   document.getElementById('score').innerText=score;
   if(gameOver){
-    if(score>best){best=score;localStorage.setItem('astryx_best',best);document.getElementById('best').innerText=best;}
+    if(score>best){best=score; localStorage.setItem('astryx_best',best); document.getElementById('best').innerText=best;}
     document.getElementById('final').innerText=`Score: ${score} | Coins: 🪙 ${coins} | Best: ${best}`;
     document.getElementById('over').style.display='flex';
   }
 }
-document.addEventListener('keydown',e=>{
-  if(e.key=='a'||e.key=='ArrowLeft') move(-1);
-  if(e.key=='d'||e.key=='ArrowRight') move(1);
-  if(e.key=='w'||e.key=='ArrowUp') jump();
-  if(e.key=='s'||e.key=='ArrowDown') roll();
-});
-let sx=0,sy=0;
-cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;});
-cv.addEventListener('touchend',e=>{
-  let dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
-  if(Math.abs(dx)>Math.abs(dy)){ if(dx>25) move(1); else if(dx<-25) move(-1); }
-  else { if(dy<-25) jump(); else if(dy>25) roll(); }
-});
+document.addEventListener('keydown',e=>{ if(e.key=='a'||e.key=='ArrowLeft') move(-1); if(e.key=='d'||e.key=='ArrowRight') move(1); if(e.key=='w'||e.key=='ArrowUp') jump(); if(e.key=='s'||e.key=='ArrowDown') roll(); });
+let sx=0,sy=0; cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;});
+cv.addEventListener('touchend',e=>{ let dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; if(Math.abs(dx)>Math.abs(dy)){ if(dx>25) move(1); else if(dx<-25) move(-1);} else { if(dy<-25) jump(); else if(dy>25) roll(); }});
 start(); loop();
 </script>
 </body>
