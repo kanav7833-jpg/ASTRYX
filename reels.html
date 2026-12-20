@@ -9,33 +9,36 @@ body{background:#000;color:#fff}
 #top{padding:12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
 #top b{font-size:22px;color:#ec4899}
 #top a{color:#fff;text-decoration:none;font-size:14px;border:1px solid #333;padding:7px 12px;border-radius:20px}
-.reel{height:calc(100vh - 120px);max-width:480px;margin:12px auto;position:relative;border-radius:16px;overflow:hidden;background:#111;border:1px solid #222}
+.reel{height:520px;max-width:480px;margin:12px auto;position:relative;border-radius:16px;overflow:hidden;background:#111;border:1px solid #222}
 .reel video{width:100%;height:100%;object-fit:cover}
+.reel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .info{position:absolute;bottom:14px;left:12px;right:60px;z-index:2}
 .actions{position:absolute;right:10px;bottom:70px;display:flex;flex-direction:column;gap:16px;font-size:28px;text-align:center;z-index:2}
-.actions span{cursor:pointer}
 #bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #222}
 #bottom a{color:#aaa;text-decoration:none;text-align:center;font-size:12px}
 #bottom a.active{color:#ec4899}
+#note{text-align:center;padding:8px;color:#aaa;font-size:13px}
 </style>
 </head>
 <body>
 <div id="top"><b>🎬 ASTRYX Reels</b><a href="index.html">🏠 Home</a></div>
+<div id="note">👇 Video pe TAP karo chalane ke liye • Scroll karke neeche jao</div>
 <div id="list"></div>
+<div style="height:70px"></div>
 <div id="bottom"><a href="index.html">🏠<br>Home</a><a class="active" href="reels.html">🎬<br>Reels</a><a href="index.html">👤<br>Profile</a></div>
 <script>
 let reels=[
- {user:'@kanav', cap:'Jammu vibes 🔥 #travel', likes:'1.2K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'},
- {user:'@funny_meme', cap:'Ye dekh ke hasi nahi rukegi 😂', likes:'3.4K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4'},
- {user:'@codekanav', cap:'Coding 30 sec me 💻', likes:'2.1K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'},
- {user:'@music_lover', cap:'Ye song suno 🎵', likes:'5.6K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'},
- {user:'@cricket_fan', cap:'Kya shot hai! 🏏', likes:'8.9K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'},
- {user:'@gym_bro', cap:'No pain no gain 💪', likes:'6.7K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4'}
+ {user:'@kanav', cap:'Jammu vibes 🔥 #travel', likes:'1.2K', video:'https://www.w3schools.com/html/mov_bbb.mp4', img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600'},
+ {user:'@funny_meme', cap:'Ye dekh ke hasi nahi rukegi 😂', likes:'3.4K', video:'https://www.w3schools.com/html/movie.mp4', img:'https://images.unsplash.com/photo-1522770179533-24471fcdba45?w=600'},
+ {user:'@codekanav', cap:'Coding 30 sec me 💻', likes:'2.1K', video:'https://www.w3schools.com/html/mov_bbb.mp4', img:'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600'},
+ {user:'@music_lover', cap:'Ye song suno 🎵', likes:'5.6K', video:'https://www.w3schools.com/html/movie.mp4', img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600'},
+ {user:'@cricket_fan', cap:'Kya shot hai! 🏏', likes:'8.9K', video:'https://www.w3schools.com/html/mov_bbb.mp4', img:'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600'},
+ {user:'@gym_bro', cap:'No pain no gain 💪', likes:'6.7K', video:'https://www.w3schools.com/html/movie.mp4', img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600'}
 ];
 let list=document.getElementById('list');
 reels.forEach(r=>{
  let d=document.createElement('div'); d.className='reel';
- d.innerHTML=`<video src="${r.video}" autoplay muted loop playsinline onclick="this.paused?this.play():this.pause()"></video><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.8))"></div><div class="actions"><span onclick="this.innerText='❤️'">🤍<br><span style="font-size:12px">${r.likes}</span></span><span>💬</span><span>↗️</span></div><div class="info"><b>${r.user}</b><p style="margin-top:5px">${r.cap}</p><p style="font-size:12px;color:#aaa">🎵 Original Audio • Video pe tap karo</p></div>`;
+ d.innerHTML=`<img src="${r.img}"><video src="${r.video}" muted loop playsinline preload="metadata" onclick="this.play()"></video><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85))"></div><div class="actions"><span onclick="this.innerText='❤️'">🤍<br><span style="font-size:12px">${r.likes}</span></span><span>💬</span><span>↗️</span></div><div class="info"><b>${r.user}</b><p style="margin-top:5px">${r.cap}</p><p style="font-size:12px;color:#ddd;margin-top:4px">▶️ Video chalane ke liye photo pe TAP karo</p></div>`;
  list.appendChild(d);
 });
 </script>
