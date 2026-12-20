@@ -7,25 +7,22 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 html,body{height:100%;background:#000;color:#fff;overflow:hidden}
 #top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px;background:linear-gradient(180deg,rgba(0,0,0,.8),transparent)}
-#top b{font-size:20px}
-#top a{color:#fff;text-decoration:none;font-size:14px}
 #feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
-.reel{height:100dvh;scroll-snap-align:start;position:relative;background:#000;overflow:hidden}
-.reel video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.reel .pic{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
-.centerPlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:90px;z-index:5;text-shadow:0 0 20px rgba(0,0,0,.9)}
-.soundBtn{position:absolute;top:70px;right:14px;z-index:20;background:rgba(0,0,0,.7);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid rgba(255,255,255,.4)}
+.reel{height:100dvh;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.bigEmoji{font-size:120px;text-shadow:0 10px 30px rgba(0,0,0,.5);position:relative;z-index:2}
+.bigText{position:absolute;top:32%;left:16px;right:16px;z-index:2;text-align:center;font-size:26px;font-weight:900;line-height:1.4;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.centerPlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:70px;z-index:5;opacity:.9}
+.soundBtn{position:absolute;top:70px;right:14px;z-index:20;background:rgba(0,0,0,.6);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
 .num{position:absolute;top:70px;left:14px;z-index:20;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:20px;font-size:12px}
 .rightBar{position:absolute;right:10px;bottom:100px;z-index:20;display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center}
 .rightBar .act{font-size:30px;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .rightBar .act span{font-size:12px;display:block;margin-top:2px}
-.rightBar .av{width:46px;height:46px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:24px;background:#222}
+.rightBar .av{width:46px;height:46px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(0,0,0,.4)}
 .bottomInfo{position:absolute;left:12px;right:70px;bottom:95px;z-index:20;text-shadow:0 2px 8px #000}
 .bottomInfo b{font-size:16px}
 .followBtn{border:1px solid #fff;padding:5px 12px;border-radius:8px;font-size:12px;margin-left:8px;background:transparent;color:#fff}
 .bottomInfo p{font-size:14px;margin-top:6px;line-height:1.4}
-.music{margin-top:8px;font-size:12px}
 #bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;padding:10px 0 14px;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent)}
 #bottom a{color:#aaa;text-decoration:none;text-align:center;font-size:11px}
 #bottom a.active{color:#fff}
@@ -33,9 +30,32 @@ html,body{height:100%;background:#000;color:#fff;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="top"><b>Reels</b><span>🎬 ASTRYX • 100+ Reels</span><a href="index.html">✕</a></div>
+<div id="top"><b>Reels</b><span>🎬 ASTRYX • 120 Reels</span><a href="index.html" style="color:#fff;text-decoration:none">✕</a></div>
 <div id="feed"></div>
 <div id="bottom"><a href="index.html"><span>🏠</span>Home</a><a href="index.html"><span>🔍</span>Search</a><a href="index.html"><span>➕</span></a><a class="active" href="reels.html"><span>🎬</span>Reels</a><a href="index.html"><span>👤</span>Profile</a></div>
 <script>
 let funny=[
-"Teacher: Homework kyu nahi kiya? Me: Network issue tha 😂","Mummy: Padhai kar! Me Reels dekh raha hu 🤫","Exam me jo aata hai wo aata nahi, jo nahi aata wo puch lete hai 😭","Paisa nahi hai par attitude full hai 😎","Subah uthna is the hardest exam 😴","Dost: Party de! Me: Paise de pehle 💸","Gym join kiya, ab sirf photo ke liye jata hu 💪😂","Wifi chala gaya to zindagi ruk gayi 📶😭","Crush ne seen kiya, reply nahi 😢","Mummy ka chappal - guided missile hai 🩴😂","Online class me camera off, neend on 😴","Paise bachao, Reels dekho - free entertainment 😂","Bhai ka birthday bhool gaya, ab kya karu? 🎂","Chai peene wale log sabse sukhhi hote hai ☕","Jab light chali jaye to sab yaad aata hai 💡","School ka wo bench, wo yaadein 🥺","Papa: Result kaisa? Me: ... 😶","Dost ka exam, meri tension zyada 😅","Maggie 2 minute me, bhuk 2 second me 🍜","Barish me bhigna + chai = Best combo 🌧️☕","Phone ki battery 1% - dil ki dhadkan tez ❤️📱","Jab mummy bole 'ek kaam kar' to samajh jao 10 kaam hai 😂","Single hu par khush hu 😎","Dost ki shaadi me dance - full energy 💃","Jammu ki thand + Rajma Chawal = Swarg 🍛","Kashmir ki beauty dekh ke dil khush ho gaya 🏔️","Cricket me last over - dil garden garden 🏏"," PUBG khelne wale samajh jayenge 🎮","Mummy: Khana kha liya? Me: Reels dekh raha tha 😋","Teacher se panga = Attendance ka khatra
+["😂","Teacher: Homework kyu nahi kiya? Me: Network issue tha"],["🤫","Mummy: Padhai kar! Me Reels dekh raha hu"],["😭","Exam me jo aata hai wo aata nahi, jo nahi aata wo puch lete hai"],["😎","Paisa nahi hai par attitude full hai"],["😴","Subah uthna is the hardest exam"],["💸","Dost: Party de! Me: Paise de pehle"],["💪","Gym join kiya, ab sirf photo ke liye jata hu"],["📶","Wifi chala gaya to zindagi ruk gayi"],["😢","Crush ne seen kiya, reply nahi"],["🩴","Mummy ka chappal - guided missile hai"],["😴","Online class me camera off, neend on"],["😂","Paise bachao, Reels dekho - free entertainment"],["🎂","Bhai ka birthday bhool gaya, ab kya karu?"],["☕","Chai peene wale log sabse sukhhi hote hai"],["💡","Jab light chali jaye to sab yaad aata hai"],["🥺","School ka wo bench, wo yaadein"],["😶","Papa: Result kaisa? Me: ..."],["😅","Dost ka exam, meri tension zyada"],["🍜","Maggie 2 minute me, bhuk 2 second me"],["🌧️","Barish me bhigna + chai = Best combo"],["📱","Phone ki battery 1% - dil ki dhadkan tez"],["😂","Jab mummy bole 'ek kaam kar' to samajh jao 10 kaam hai"],["😎","Single hu par khush hu"],["💃","Dost ki shaadi me dance - full energy"],["🍛","Jammu ki thand + Rajma Chawal = Swarg"],["🏔️","Kashmir ki beauty dekh ke dil khush ho gaya"],["🏏","Cricket me last over - dil garden garden"],["🎮","PUBG khelne wale samajh jayenge"],["😋","Mummy: Khana kha liya? Me: Reels dekh raha tha"],["😂","Teacher se panga = Attendance ka khatra"]
+];
+let users=[['kanav','😎'],['funny_meme','😂'],['jammu_boy','🏔️'],['comedy_king','🤣'],['desi_chora','😜'],['meme_queen','👑'],['gym_bro','💪'],['chai_lover','☕'],['cricket_fan','🏏'],['pahadi_girl','🌸']];
+let colors=[['#f59e0b','#ec4899'],['#2563eb','#06b6d4'],['#16a34a','#84cc16'],['#7c3aed','#ec4899'],['#dc2626','#f97316'],['#0f766e','#06b6d4'],['#be185d','#f59e0b'],['#1d4ed8','#a855f7']];
+let videos=['https://www.w3schools.com/html/mov_bbb.mp4','https://www.w3schools.com/html/movie.mp4'];
+let feed=document.getElementById('feed');
+for(let i=0;i<120;i++){
+ let u=users[i%users.length];
+ let f=funny[i%funny.length];
+ let col=colors[i%colors.length];
+ let likes=(Math.floor(Math.random()*90)+5)+'.'+Math.floor(Math.random()*9)+'K';
+ let cm=(Math.floor(Math.random()*900)+100);
+ let d=document.createElement('div'); d.className='reel'; d.style.background=`linear-gradient(180deg,${col[0]},${col[1]})`;
+ d.innerHTML=`
+  <div class="bigText">${f[1]}</div>
+  <div class="bigEmoji">${f[0]}</div>
+  <video id="v${i}" src="${videos[i%2]}" loop playsinline muted preload="none" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none"></video>
+  <div class="centerPlay" id="c${i}">▶️</div>
+  <div class="num">Reel ${i+1} / 120</div>
+  <div class="soundBtn" id="s${i}" onclick="event.stopPropagation();toggleSound(${i})">🔇</div>
+  <div class="rightBar">
+    <div class="act" onclick="event.stopPropagation();this.innerHTML='❤️<span>Liked</span>'">🤍<span>${likes}</span></div>
+    <div class="act" onclick="event.stopPropagation();alert('💬 Hahaha mast reel hai! 😂')">💬<span>${cm}</span></div>
+    <div class
