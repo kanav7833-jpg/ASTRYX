@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRYX</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        header {
+            padding: 25px;
+            border-bottom: 1px solid #252525;
+        }
+
+        header h1 {
+            color: #8b5cf6;
+            font-size: 35px;
+            letter-spacing: 5px;
+        }
+
+        .hero {
+            padding: 110px 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        footer {
+            padding: 25px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ASTRYX</h1>
+    </header>
+
+    <section class="hero">
+        <h2 id="heading">Welcome to ASTRYX</h2>
+
+        <p id="description">
+            Explore something beyond ordinary.
+            The future starts here.
+        </p>
+
+        <button onclick="changeLanguage()" id="lang">
+            हिंदी में देखें
+        </button>
+    </section>
+
+    <footer>
+        © 2026 ASTRYX. All Rights Reserved.
+    </footer>
+
+    <script>
+        let hindi = false;
+
+        function changeLanguage() {
+            hindi = !hindi;
+
+            document.getElementById("heading").innerText =
+                hindi ? "ASTRYX में आपका स्वागत है" : "Welcome to ASTRYX";
+
+            document.getElementById("description").innerText =
+                hindi ? "कुछ नया और अलग अनुभव करें। भविष्य यहीं से शुरू होता है।"
+                : "Explore something beyond ordinary. The future starts here.";
+
+            document.getElementById("lang").innerText =
+                hindi ? "View in English" : "हिंदी में देखें";
+        }
+    </script>
+
+</body>
+</html>
