@@ -1,52 +1,89 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ASTRYX Reels</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#000;color:#fff}
-#top{padding:12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;position:sticky;top:0;background:#000;z-index:10}
-#top b{font-size:22px;color:#ec4899}
-#top a{color:#fff;text-decoration:none;font-size:14px;border:1px solid #333;padding:7px 12px;border-radius:20px}
-.reel{height:520px;max-width:480px;margin:12px auto;position:relative;border-radius:16px;overflow:hidden;background:#111;border:1px solid #222}
+body{background:#000;color:#fff;overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
+#top b{font-size:20px}
+#top a{color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:20px;background:rgba(0,0,0,.4)}
+#feed{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.reel{height:100vh;scroll-snap-align:start;position:relative;background:#000;overflow:hidden}
+.reel video{width:100%;height:100%;object-fit:cover}
 .reel .pic{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
-.reel video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
-.playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:70px;z-index:3}
-.info{position:absolute;bottom:14px;left:12px;right:60px;z-index:4;pointer-events:none}
-.actions{position:absolute;right:10px;bottom:70px;display:flex;flex-direction:column;gap:16px;font-size:28px;text-align:center;z-index:4}
-#bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #222}
-#bottom a{color:#aaa;text-decoration:none;text-align:center;font-size:12px}
-#bottom a.active{color:#ec4899}
+.centerPlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:80px;z-index:5;text-shadow:0 0 20px rgba(0,0,0,.8)}
+.soundBtn{position:absolute;top:70px;right:14px;z-index:10;background:rgba(0,0,0,.6);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(255,255,255,.3)}
+.rightBar{position:absolute;right:10px;bottom:110px;z-index:10;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center}
+.rightBar .act{font-size:28px;line-height:1.1}
+.rightBar .act span{font-size:13px;display:block;margin-top:2px}
+.rightBar .av{width:44px;height:44px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:22px;background:#222}
+.bottomInfo{position:absolute;left:12px;right:70px;bottom:105px;z-index:10}
+.bottomInfo b{font-size:16px}
+.bottomInfo .followBtn{border:1px solid #fff;padding:4px 10px;border-radius:8px;font-size:12px;margin-left:8px;background:transparent;color:#fff}
+.bottomInfo p{font-size:14px;margin-top:6px;line-height:1.4}
+.music{margin-top:8px;font-size:12px;color:#ddd;white-space:nowrap;overflow:hidden}
+#bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#000;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #222}
+#bottom a{color:#aaa;text-decoration:none;text-align:center;font-size:11px}
+#bottom a.active{color:#fff}
+#bottom a span{font-size:22px;display:block}
 </style>
 </head>
 <body>
-<div id="top"><b>🎬 ASTRYX Reels</b><a href="index.html">🏠 Home</a></div>
-<div style="text-align:center;padding:8px;color:#aaa;font-size:13px">▶️ Photo pe TAP karo video chalane ke liye</div>
-<div id="list"></div>
-<div style="height:70px"></div>
-<div id="bottom"><a href="index.html">🏠<br>Home</a><a class="active" href="reels.html">🎬<br>Reels</a><a href="index.html">👤<br>Profile</a></div>
+<div id="top"><b>Reels</b><span style="font-size:14px">🎬 ASTRYX</span><a href="index.html">✕</a></div>
+<div id="feed"></div>
+<div id="bottom"><a href="index.html"><span>🏠</span>Home</a><a href="index.html"><span>🔍</span>Search</a><a href="index.html"><span>➕</span></a><a class="active" href="reels.html"><span>🎬</span>Reels</a><a href="index.html"><span>👤</span>Profile</a></div>
 <script>
 let reels=[
- {user:'@kanav', cap:'Jammu vibes 🔥 #travel', likes:'1.2K', video:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600'},
- {user:'@funny_meme', cap:'Ye dekh ke hasi nahi rukegi 😂', likes:'3.4K', video:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', img:'https://images.unsplash.com/photo-1522770179533-24471fcdba45?w=600'},
- {user:'@codekanav', cap:'Coding 30 sec me 💻', likes:'2.1K', video:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', img:'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600'},
- {user:'@music_lover', cap:'Ye song suno 🎵', likes:'5.6K', video:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600'},
- {user:'@cricket_fan', cap:'Kya shot hai! 🏏', likes:'8.9K', video:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', img:'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600'},
- {user:'@gym_bro', cap:'No pain no gain 💪', likes:'6.7K', video:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600'}
+ {user:'kanav', emoji:'😎', cap:'Jammu vibes 🔥 Pahadon me sukoon... #travel #jammu', likes:'1.2K', cm:'234', video:'https://www.w3schools.com/html/mov_bbb.mp4', img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700', song:'Original audio - kanav'},
+ {user:'funny_meme', emoji:'😂', cap:'Ye dekh ke hasi nahi rukegi 😂 Tag your friend!', likes:'3.4K', cm:'891', video:'https://www.w3schools.com/html/movie.mp4', img:'https://images.unsplash.com/photo-1522770179533-24471fcdba45?w=700', song:'Comedy beat - funny_meme'},
+ {user:'codekanav', emoji:'💻', cap:'Coding 30 sec me sikho 💻 Follow for more!', likes:'2.1K', cm:'145', video:'https://www.w3schools.com/html/mov_bbb.mp4', img:'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700', song:'Lo-fi - codekanav'},
+ {user:'music_lover', emoji:'🎵', cap:'Ye song suno 🎵 Headphone lagao!', likes:'5.6K', cm:'1.1K', video:'https://www.w3schools.com/html/movie.mp4', img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700', song:'Trending song - music_lover'},
+ {user:'cricket_fan', emoji:'🏏', cap:'Kya shot hai! 🏏 Virat style!', likes:'8.9K', cm:'2.3K', video:'https://www.w3schools.com/html/mov_bbb.mp4', img:'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=700', song:'Stadium sound - cricket_fan'},
+ {user:'gym_bro', emoji:'💪', cap:'No pain, no gain 💪 Roz gym jao!', likes:'6.7K', cm:'980', video:'https://www.w3schools.com/html/movie.mp4', img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700', song:'Gym motivation - gym_bro'}
 ];
-let list=document.getElementById('list');
+let feed=document.getElementById('feed');
 reels.forEach((r,i)=>{
- let d=document.createElement('div'); d.className='reel'; d.onclick=()=>playReel(i);
- d.innerHTML=`<video id="v${i}" src="${r.video}" muted loop playsinline controls></video><img class="pic" id="p${i}" src="${r.img}"><div class="playbtn" id="b${i}">▶️</div><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85));z-index:3;pointer-events:none"></div><div class="actions"><span onclick="event.stopPropagation();this.innerText='❤️'">🤍<br><span style="font-size:12px">${r.likes}</span></span><span>💬</span><span>↗️</span></div><div class="info"><b>${r.user}</b><p style="margin-top:5px">${r.cap}</p><p style="font-size:12px;color:#ddd;margin-top:4px">🎵 Original Audio</p></div>`;
- list.appendChild(d);
+ let d=document.createElement('div'); d.className='reel';
+ d.innerHTML=`
+  <video id="v${i}" src="${r.video}" loop playsinline preload="metadata"></video>
+  <img class="pic" id="p${i}" src="${r.img}">
+  <div class="centerPlay" id="c${i}">▶️</div>
+  <div class="soundBtn" id="s${i}" onclick="event.stopPropagation();toggleSound(${i})">🔇</div>
+  <div class="rightBar">
+    <div class="act" onclick="event.stopPropagation();likeReel(this)">❤️<span>${r.likes}</span></div>
+    <div class="act" onclick="event.stopPropagation();alert('💬 Comments: Mast reel hai! 🔥')">💬<span>${r.cm}</span></div>
+    <div class="act" onclick="event.stopPropagation();alert('Reel share ho gaya ↗️')">↗️<span>Share</span></div>
+    <div class="act" onclick="event.stopPropagation();alert('Reel save ho gaya 🔖')">🔖<span>Save</span></div>
+    <div class="av">${r.emoji}</div>
+  </div>
+  <div class="bottomInfo">
+    <div><b>@${r.user}</b><button class="followBtn" onclick="event.stopPropagation();this.innerText=this.innerText=='Follow'?'Following ✓':'Follow'">Follow</button></div>
+    <p>${r.cap}</p>
+    <div class="music">🎵 ${r.song} • • • ▶️ ▶️ ▶️</div>
+  </div>`;
+ d.onclick=()=>playReel(i);
+ feed.appendChild(d);
 });
 function playReel(i){
  let v=document.getElementById('v'+i);
  let p=document.getElementById('p'+i);
- let b=document.getElementById('b'+i);
- if(v.paused){ p.style.display='none'; b.style.display='none'; v.play(); }
- else { v.pause(); }
+ let c=document.getElementById('c'+i);
+ document.querySelectorAll('video').forEach((vv,idx)=>{ if(idx!=i) vv.pause(); });
+ if(v.paused){ p.style.display='none'; c.style.display='none'; v.play(); }
+ else { v.pause(); c.style.display='block'; c.innerText='▶️'; }
+}
+function toggleSound(i){
+ let v=document.getElementById('v'+i);
+ let s=document.getElementById('s'+i);
+ v.muted=!v.muted;
+ s.innerText=v.muted?'🔇':'🔊';
+ if(v.paused) playReel(i);
+}
+function likeReel(el){
+ if(el.innerHTML.includes('❤️')){ el.innerHTML='❤️<span>Liked</span>'; }
+ else { el.innerHTML='🤍<span>Like</span>'; }
 }
 </script>
 </body>
