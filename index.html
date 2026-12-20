@@ -5,122 +5,179 @@
 <title>ASTRYX - Social</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f0f2f5}
-#top{background:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px rgba(0,0,0,.1)}
-#top b{font-size:22px;background:linear-gradient(90deg,#7c3aed,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-#modeBar{display:flex;gap:8px;padding:10px;background:#fff;margin:10px;border-radius:14px;box-shadow:0 1px 5px rgba(0,0,0,.06)}
-#modeBar button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;background:#f1f5f9}
-#modeBar button.active-ent{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff}
-#modeBar button.active-learn{background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff}
-#modeBanner{margin:0 10px 10px;padding:14px;border-radius:14px;color:#fff;font-weight:700}
-.ent-banner{background:linear-gradient(90deg,#f59e0b,#ec4899)}
-.learn-banner{background:linear-gradient(90deg,#2563eb,#06b6d4)}
-#stories{display:flex;gap:12px;overflow-x:auto;padding:12px;background:#fff;margin:0 10px 10px;border-radius:12px}
+body{background:#000;color:#fff}
+#top{background:#000;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #222}
+#top b{font-size:24px;background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#top .icons{font-size:22px;display:flex;gap:16px}
+#modeBar{display:flex;gap:8px;padding:10px;background:#000}
+#modeBar button{flex:1;padding:12px;border:1px solid #333;border-radius:25px;font-weight:800;font-size:14px;cursor:pointer;background:#111;color:#fff}
+#modeBar button.active-ent{background:linear-gradient(90deg,#f59e0b,#ec4899);border:0}
+#modeBar button.active-learn{background:linear-gradient(90deg,#2563eb,#06b6d4);border:0}
+#modeBanner{margin:0 10px 10px;padding:12px;border-radius:12px;font-weight:700;font-size:13px}
+.ent-banner{background:#1a0f00;border:1px solid #f59e0b;color:#fbbf24}
+.learn-banner{background:#0a1628;border:1px solid #2563eb;color:#93c5fd}
+#stories{display:flex;gap:12px;overflow-x:auto;padding:10px 12px}
 .story{text-align:center;min-width:62px}
-.story .c{width:58px;height:58px;border-radius:50%;border:3px solid #ec4899;display:flex;align-items:center;justify-content:center;font-size:28px;background:#fdf2f8}
-.story p{font-size:11px;margin-top:4px}
-#feed{max-width:500px;margin:0 auto;padding:0 10px 90px}
-.post{background:#fff;border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.story .c{width:60px;height:60px;border-radius:50%;border:3px solid #ec4899;display:flex;align-items:center;justify-content:center;font-size:28px;background:#111}
+.story .c.you{border-color:#555}
+.story p{font-size:11px;margin-top:4px;color:#ccc}
+#feed{max-width:500px;margin:0 auto;padding:0 10px 110px}
+.post{background:#0a0a0a;border:1px solid #222;border-radius:14px;margin-bottom:14px;overflow:hidden}
 .p-head{display:flex;align-items:center;gap:10px;padding:12px}
-.p-head .av{width:42px;height:42px;border-radius:50%;background:#ede9fe;display:flex;align-items:center;justify-content:center;font-size:22px}
+.p-head .av{width:42px;height:42px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:22px}
 .p-head b{font-size:14px} .p-head span{font-size:11px;color:#888;display:block}
 .tag{font-size:10px;padding:3px 8px;border-radius:20px;color:#fff;margin-left:4px}
 .tag-ent{background:#ec4899} .tag-learn{background:#2563eb}
-.follow{margin-left:auto;border:1px solid #7c3aed;color:#7c3aed;background:#fff;padding:6px 12px;border-radius:20px;font-weight:700}
-.follow.on{background:#7c3aed;color:#fff}
-.p-img{width:100%;height:340px;object-fit:cover;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:80px}
-.p-actions{display:flex;gap:16px;padding:12px 12px 4px;font-size:22px}
+.follow{margin-left:auto;border:1px solid #a855f7;color:#c084fc;background:#000;padding:6px 12px;border-radius:20px;font-weight:700}
+.follow.on{background:#a855f7;color:#fff}
+.p-img{width:100%;height:340px;object-fit:cover;background:#111;display:flex;align-items:center;justify-content:center;font-size:80px}
+.p-actions{display:flex;gap:18px;padding:12px 12px 4px;font-size:22px}
 .p-actions span{cursor:pointer}
 .p-actions .liked{color:#ec4899}
-.p-cap{padding:0 12px 12px;font-size:14px;line-height:1.5}
-.p-cap b{margin-right:4px}
-.learn-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;margin:0 12px 12px;font-size:13px;line-height:1.5}
+.p-cap{padding:0 12px 12px;font-size:14px;line-height:1.5;color:#e5e5e5}
+.learn-box{background:#0a1628;border:1px solid #1e40af;border-radius:10px;padding:10px;margin:0 12px 12px;font-size:13px;line-height:1.5;color:#bfdbfe}
 .comments{padding:0 12px 12px}
-.comments input{width:100%;padding:9px 12px;border:1px solid #ddd;border-radius:20px;outline:none;margin-top:6px}
-.c-item{font-size:13px;margin-top:5px}
-#composer{background:#fff;margin:10px auto;max-width:500px;padding:12px;border-radius:14px}
-#composer select{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px;font-weight:700}
-#composer textarea{width:100%;border:1px solid #ddd;border-radius:10px;padding:10px;outline:none;resize:none;height:60px}
-#composer input{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
-#composer button{width:100%;margin-top:8px;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:16px}
-#bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;font-size:24px}
-.quiz{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;margin:0 12px 12px}
-.quiz button{display:block;width:100%;text-align:left;padding:8px;margin-top:6px;border:1px solid #ddd;border-radius:8px;background:#fff}
+.comments input{width:100%;padding:10px 12px;border:1px solid #333;border-radius:20px;outline:none;margin-top:6px;background:#111;color:#fff}
+.c-item{font-size:13px;margin-top:5px;color:#ccc}
+#composer{background:#0a0a0a;border:1px solid #222;margin:10px auto;max-width:500px;padding:12px;border-radius:14px}
+#composer select{width:100%;padding:10px;border:1px solid #333;border-radius:10px;margin-bottom:8px;font-weight:700;background:#111;color:#fff}
+#composer textarea{width:100%;border:1px solid #333;border-radius:10px;padding:10px;outline:none;resize:none;height:60px;background:#111;color:#fff}
+#composer input{width:100%;padding:10px;border:1px solid #333;border-radius:10px;margin-top:8px;background:#111;color:#fff}
+#composer button{width:100%;margin-top:8px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:16px}
+#composer .upRow{display:flex;gap:8px;margin-top:8px}
+#composer .upRow button{background:#111;border:1px solid #333;font-size:13px;padding:9px}
+#bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #222;z-index:20}
+#bottom div{text-align:center;font-size:22px;cursor:pointer}
+#bottom div p{font-size:10px;color:#aaa}
+#bottom div.active{color:#ec4899}
+#bottom div.active p{color:#ec4899}
+#reelsView{display:none;max-width:500px;margin:0 auto;padding:0 10px 110px}
+.reel{background:#111;border:1px solid #222;border-radius:16px;height:520px;margin-bottom:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.reel .big{font-size:100px;text-align:center;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.reel .info{position:relative;z-index:2}
+.reel .r-actions{position:absolute;right:12px;bottom:80px;display:flex;flex-direction:column;gap:16px;font-size:26px;text-align:center;z-index:2}
+#cameraView{display:none;max-width:500px;margin:0 auto;padding:14px 10px 110px;text-align:center}
+#cameraView video{width:100%;border-radius:16px;background:#111;height:420px;object-fit:cover}
+#cameraView button{margin-top:10px;padding:13px 20px;border:0;border-radius:25px;font-weight:800;font-size:16px}
+#profileView{display:none;max-width:500px;margin:0 auto;padding:14px 10px 110px;text-align:center}
+#profileView .bigAv{width:100px;height:100px;border-radius:50%;background:#111;border:3px solid #ec4899;font-size:50px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+#profileView .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:14px}
+#profileView .grid div{background:#111;height:110px;display:flex;align-items:center;justify-content:center;font-size:36px;border-radius:8px}
+.quiz{background:#1a0f00;border:1px solid #f59e0b;border-radius:10px;padding:10px;margin:0 12px 12px}
+.quiz button{display:block;width:100%;text-align:left;padding:8px;margin-top:6px;border:1px solid #333;border-radius:8px;background:#111;color:#fff}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:25px;font-weight:700;display:none;z-index:50}
 </style>
 </head>
 <body>
-<div id="top"><b>ASTRYX</b><button onclick="document.getElementById('composer').scrollIntoView({behavior:'smooth'})">+ Post</button></div>
+<div id="top"><b>ASTRYX</b><div class="icons"><span onclick="showView('reels')">🎬</span><span onclick="showView('camera')">📷</span><span>💬</span></div></div>
 
+<div id="homeView">
 <div id="modeBar">
 <button id="btnEnt" class="active-ent" onclick="setMode('ent')">🎬 Entertainment</button>
 <button id="btnLearn" onclick="setMode('learn')">📚 Learning</button>
 </div>
-<div id="modeBanner" class="ent-banner">🎬 Entertainment Mode - Memes, Reels, Funny, Music - Full Masti!</div>
-
+<div id="modeBanner" class="ent-banner">🎬 Entertainment Mode - Memes, Reels, Funny, Music</div>
 <div id="stories"></div>
-
 <div id="composer">
 <select id="postMode"><option value="ent">🎬 Entertainment Post</option><option value="learn">📚 Learning Post</option></select>
 <textarea id="cap" placeholder="Kya chal raha hai? Kuch likho..."></textarea>
 <input id="img" placeholder="Photo ka link daalo (optional)">
+<div class="upRow"><button onclick="showView('camera')">📷 Camera</button><button onclick="showView('reels')">🎬 Reels</button><button onclick="pickPhoto()">🖼️ Gallery</button></div>
 <button onclick="addPost()">📤 POST KARO</button>
 </div>
-
 <div id="feed"></div>
-<div id="bottom"><span>🏠</span><span>🔍</span><span onclick="document.getElementById('composer').scrollIntoView({behavior:'smooth'})">➕</span><span>❤️</span><span>👤</span></div>
+</div>
+
+<div id="reelsView">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px"><b style="font-size:20px">🎬 Reels</b><button onclick="showView('camera')" style="background:#a855f7;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:800">+ Reel Banao</button></div>
+<div id="reelsList"></div>
+</div>
+
+<div id="cameraView">
+<h2 style="margin-bottom:8px">📷 Camera</h2>
+<p style="color:#aaa;font-size:13px;margin-bottom:10px">Apni photo lo, ya gallery se choose karo</p>
+<video id="cam" autoplay playsinline muted></video>
+<div style="display:flex;gap:8px;justify-content:center">
+<button onclick="openCam()" style="background:#fff;color:#000">📷 Camera On</button>
+<button onclick="takePhoto()" style="background:#ec4899;color:#fff">📸 Photo Lo</button>
+</div>
+<button onclick="pickPhoto()" style="background:#111;color:#fff;border:1px solid #333;width:100%">🖼️ Gallery se Photo Choose Karo</button>
+<input type="file" id="fileInp" accept="image/*" style="display:none" onchange="onFile(this)">
+<div id="preview"></div>
+<p style="color:#888;font-size:12px;margin-top:10px">Photo lene ke baad wo tumhare post me use ho jayegi</p>
+</div>
+
+<div id="profileView">
+<div class="bigAv">😎</div>
+<h2 style="margin-top:10px">You</h2><p style="color:#888">@you • Jammu, India</p>
+<div style="display:flex;justify-content:center;gap:24px;margin:14px 0"><div><b>12</b><br><span style="color:#888;font-size:12px">Posts</span></div><div><b>1.2K</b><br><span style="color:#888;font-size:12px">Followers</span></div><div><b>180</b><br><span style="color:#888;font-size:12px">Following</span></div></div>
+<button style="background:#a855f7;color:#fff;border:0;padding:10px 24px;border-radius:20px;font-weight:800">Edit Profile</button>
+<div class="grid"><div>😎</div><div>🔥</div><div>🎮</div><div>📚</div><div>🎵</div><div>🌸</div></div>
+</div>
+
+<div id="bottom">
+<div class="active" onclick="showView('home',this)"><span>🏠</span><p>Home</p></div>
+<div onclick="showView('reels',this)"><span>🎬</span><p>Reels</p></div>
+<div onclick="showView('camera',this)"><span style="font-size:28px">➕</span><p>Post</p></div>
+<div onclick="showToast('Search jald aayega! 🔍')"><span>🔍</span><p>Search</p></div>
+<div onclick="showView('profile',this)"><span>👤</span><p>Profile</p></div>
+</div>
+<div id="toast"></div>
 
 <script>
 let mode='ent';
-let allPosts = JSON.parse(localStorage.getItem('astryx_posts_v2')||'null') || [
+let allPosts = JSON.parse(localStorage.getItem('astryx_posts_v3')||'null') || [
   {mode:'ent', name:'Kanav', user:'@kanav', emoji:'😎', img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600', cap:'Jammu ki pahadiyaan! Kya view hai yaar 😍🔥', likes:128, liked:false, comments:[{u:'aryan',t:'Bhai kya jagah hai!'}]},
-  {mode:'ent', name:'Aryan', user:'@aryan', emoji:'🎮', img:'', cap:'Meme of the day 😂 - Jab teacher bole kal test hai aur tune kuch nahi padha!', likes:312, liked:false, comments:[{u:'priya',t:'Hahaha same 😂'}]},
+  {mode:'ent', name:'Aryan', user:'@aryan', emoji:'🎮', img:'', cap:'Meme of the day 😂 - Jab teacher bole kal test hai aur tune kuch nahi padha!', likes:312, liked:false, comments:[]},
   {mode:'ent', name:'Sana', user:'@sana', emoji:'🌸', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600', cap:'New song drop 🎵 - Ye wala sun ke batao kaisa laga?', likes:245, liked:false, comments:[]},
-  {mode:'learn', name:'Code With Kanav', user:'@codekanav', emoji:'💻', img:'', cap:'HTML in 1 Minute: <h1> = Heading, <p> = Paragraph, <img> = Photo. Bas itna hi hai shuruaat!', likes:540, liked:false, comments:[{u:'rohit',t:'Bhai aur sikhao!'}], learn:'💡 Tip: Roz 1 tag sikho, 30 din me poora HTML aa jayega. Aaj ka task: Apna naam <h1> me likho!'},
-  {mode:'learn', name:'Study Topper', user:'@topper', emoji:'📚', img:'', cap:'Exam me 90%+ kaise laaye? 3 Rules:', likes:890, liked:false, comments:[], learn:'1. Phone 1 ghanta side me rakho\n2. 25 min padho, 5 min break (Pomodoro)\n3. Jo padha, kisi ko samjha ke dekho - yaad ho jayega!'},
-  {mode:'learn', name:'English Daily', user:'@engdaily', emoji:'🇬🇧', img:'', cap:'Aaj ka English Word: SERENDIPITY = Bina soche achi cheez mil jana ✨', likes:210, liked:false, comments:[], quiz:{q:'Serendipity ka matlab kya hai?', opts:['A) Bina soche achi cheez milna','B) Dukhi hona','C) Gussa hona'], ans:0}}
+  {mode:'learn', name:'Code With Kanav', user:'@codekanav', emoji:'💻', img:'', cap:'HTML in 1 Minute: <h1> = Heading, <p> = Paragraph', likes:540, liked:false, comments:[], learn:'💡 Tip: Roz 1 tag sikho, 30 din me poora HTML aa jayega.'},
+  {mode:'learn', name:'Study Topper', user:'@topper', emoji:'📚', img:'', cap:'Exam me 90%+ kaise laaye? 3 Rules:', likes:890, liked:false, comments:[], learn:'1. Phone 1 ghanta side me\n2. 25 min padho, 5 min break\n3. Jo padha, kisi ko samjha ke dekho'},
+  {mode:'learn', name:'English Daily', user:'@engdaily', emoji:'🇬🇧', img:'', cap:'Aaj ka Word: SERENDIPITY = Bina soche achi cheez mil jana ✨', likes:210, liked:false, comments:[], quiz:{q:'Serendipity ka matlab?', opts:['A) Bina soche achi cheez milna','B) Dukhi hona','C) Gussa hona'], ans:0}}
 ];
-function setMode(m){
-  mode=m;
-  document.getElementById('btnEnt').className = m=='ent'?'active-ent':'';
-  document.getElementById('btnLearn').className = m=='learn'?'active-learn':'';
-  document.getElementById('modeBanner').className = m=='ent'?'ent-banner':'learn-banner';
-  document.getElementById('modeBanner').innerText = m=='ent' ? '🎬 Entertainment Mode - Memes, Reels, Funny, Music - Full Masti!' : '📚 Learning Mode - Coding, English, GK, Study Tips - Roz Kuch Naya Sikho!';
-  document.getElementById('postMode').value = m;
-  render();
+let reelsData=[
+  {user:'@kanav', cap:'Jammu vibes 🔥 #reels', emoji:'🏔️', likes:1.2, color:'#7c3aed'},
+  {user:'@aryan', cap:'Funny meme 😂 #comedy', emoji:'😂', likes:3.4, color:'#ec4899'},
+  {user:'@codekanav', cap:'Coding seekho 30 sec me 💻', emoji:'💻', likes:2.1, color:'#2563eb'},
+  {user:'@sana', cap:'New song 🎵', emoji:'🎵', likes:5.6, color:'#f59e0b'}
+];
+function showToast(t){ let el=document.getElementById('toast'); el.innerText=t; el.style.display='block'; setTimeout(()=>el.style.display='none',2000); }
+function showView(v, el){
+  document.getElementById('homeView').style.display = v=='home'?'block':'none';
+  document.getElementById('reelsView').style.display = v=='reels'?'block':'none';
+  document.getElementById('cameraView').style.display = v=='camera'?'block':'none';
+  document.getElementById('profileView').style.display = v=='profile'?'block':'none';
+  document.querySelectorAll('#bottom div').forEach(d=>d.classList.remove('active'));
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+  if(v=='reels') renderReels();
 }
-function render(){
-  let stories=document.getElementById('stories');
-  stories.innerHTML = mode=='ent' ? `<div class="story"><div class="c">😎</div><p>You</p></div><div class="story"><div class="c">🔥</div><p>memes</p></div><div class="story"><div class="c">🎵</div><p>music</p></div><div class="story"><div class="c">🎮</div><p>gaming</p></div>` : `<div class="story"><div class="c">💻</div><p>Coding</p></div><div class="story"><div class="c">🇬🇧</div><p>English</p></div><div class="story"><div class="c">🧠</div><p>GK</p></div><div class="story"><div class="c">📚</div><p>Study</p></div>`;
-  let feed=document.getElementById('feed'); feed.innerHTML='';
-  let filtered = allPosts.filter(p=>p.mode==mode);
-  if(filtered.length==0) feed.innerHTML='<p style="text-align:center;padding:20px;background:#fff;border-radius:12px">Is mode me abhi koi post nahi hai. Pehla post tum karo! 👆</p>';
-  filtered.forEach((p)=>{
-    let idx = allPosts.indexOf(p);
-    let div=document.createElement('div'); div.className='post';
-    div.innerHTML=`
-    <div class="p-head"><div class="av">${p.emoji}</div><div><b>${p.name}</b><span>${p.user}</span></div><span class="tag ${p.mode=='ent'?'tag-ent':'tag-learn'}">${p.mode=='ent'?'🎬 ENTERTAINMENT':'📚 LEARNING'}</span><button class="follow" onclick="this.classList.toggle('on');this.innerText=this.classList.contains('on')?'Following ✓':'Follow'">Follow</button></div>
-    ${p.img ? `<img class="p-img" src="${p.img}" onerror="this.style.display='none'">` : `<div class="p-img">${p.emoji}</div>`}
-    <div class="p-actions"><span class="${p.liked?'liked':''}" onclick="like(${idx},this)">${p.liked?'❤️':'🤍'} ${p.likes}</span><span>💬 ${p.comments.length}</span><span>↗️</span><span style="margin-left:auto">🔖</span></div>
-    <div class="p-cap"><b>${p.name}</b> ${p.cap}</div>
-    ${p.learn?`<div class="learn-box">📚 <b>Seekho:</b><br>${p.learn.replaceAll('\n','<br>')}</div>`:''}
-    ${p.quiz?`<div class="quiz"><b>🧠 Quiz: ${p.quiz.q}</b>${p.quiz.opts.map((o,oi)=>`<button onclick="checkQuiz(this,${oi},${p.quiz.ans})">${o}</button>`).join('')}</div>`:''}
-    <div class="comments">${p.comments.map(c=>`<div class="c-item"><b>${c.u}</b> ${c.t}</div>`).join('')}<input placeholder="Comment likho..." onkeydown="if(event.key==='Enter'){comment(${idx},this)}"></div>`;
-    feed.appendChild(div);
+function renderReels(){
+  let list=document.getElementById('reelsList'); list.innerHTML='';
+  reelsData.forEach((r,i)=>{
+    let d=document.createElement('div'); d.className='reel'; d.style.background=`linear-gradient(180deg, ${r.color}, #000)`;
+    d.innerHTML=`<div class="big">${r.emoji}</div><div class="r-actions"><span onclick="this.innerText='❤️';showToast('Reel liked! ❤️')">🤍<br><span style="font-size:12px">${r.likes}K</span></span><span onclick="showToast('Comment kholo 💬')">💬</span><span onclick="showToast('Reel share ho gaya ↗️')">↗️</span><span>➕</span></div><div class="info"><b>${r.user}</b><p style="margin-top:4px;font-size:14px">${r.cap}</p><p style="font-size:12px;color:#aaa;margin-top:4px">🎵 Original Audio • Follow karo</p></div>`;
+    list.appendChild(d);
   });
-  localStorage.setItem('astryx_posts_v2', JSON.stringify(allPosts));
 }
-function checkQuiz(btn, chosen, ans){ if(chosen==ans){ btn.style.background='#dcfce7'; btn.innerText+=' ✅ Sahi!'; } else { btn.style.background='#fee2e2'; btn.innerText+=' ❌ Galat, dobara try karo'; } }
+async function openCam(){
+  try{ let s=await navigator.mediaDevices.getUserMedia({video:true}); document.getElementById('cam').srcObject=s; showToast('Camera on ho gaya 📷'); }catch(e){ showToast('Camera permission do ya Gallery use karo'); }
+}
+function takePhoto(){ let v=document.getElementById('cam'); if(!v.srcObject){ showToast('Pehle Camera On karo'); return; } let c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); let url=c.toDataURL('image/png'); document.getElementById('preview').innerHTML=`<img src="${url}" style="width:100%;border-radius:12px;margin-top:10px"><button onclick="usePhoto('${url}')" style="background:#22c55e;color:#fff;width:100%">✅ Is Photo se Post Banao</button>`; }
+function pickPhoto(){ document.getElementById('fileInp').click(); }
+function onFile(inp){ let f=inp.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ document.getElementById('preview').innerHTML=`<img src="${e.target.result}" style="width:100%;border-radius:12px;margin-top:10px"><p style="color:#22c55e;margin-top:6px">Photo ready hai! Ab Post pe ja ke Post Karo</p>`; document.getElementById('img').value=e.target.result; showView('home'); showToast('Photo select ho gayi! Ab Post Karo'); }; r.readAsDataURL(f); }
+function usePhoto(url){ document.getElementById('img').value=url; showView('home'); showToast('Photo post me lag gayi!'); }
+function setMode(m){ mode=m; document.getElementById('btnEnt').className=m=='ent'?'active-ent':''; document.getElementById('btnLearn').className=m=='learn'?'active-learn':''; document.getElementById('modeBanner').className=m=='ent'?'ent-banner':'learn-banner'; document.getElementById('modeBanner').innerText=m=='ent'?'🎬 Entertainment Mode - Memes, Reels, Funny, Music':'📚 Learning Mode - Coding, English, GK, Study Tips'; document.getElementById('postMode').value=m; render(); }
+function render(){
+  document.getElementById('stories').innerHTML = mode=='ent' ? `<div class="story"><div class="c you">😎</div><p>You</p></div><div class="story"><div class="c">🔥</div><p>memes</p></div><div class="story"><div class="c">🎵</div><p>music</p></div><div class="story"><div class="c">🎮</div><p>gaming</p></div>` : `<div class="story"><div class="c">💻</div><p>Coding</p></div><div class="story"><div class="c">🇬🇧</div><p>English</p></div><div class="story"><div class="c">🧠</div><p>GK</p></div>`;
+  let feed=document.getElementById('feed'); feed.innerHTML='';
+  let filtered=allPosts.filter(p=>p.mode==mode);
+  filtered.forEach(p=>{ let idx=allPosts.indexOf(p); let div=document.createElement('div'); div.className='post'; div.innerHTML=`<div class="p-head"><div class="av">${p.emoji}</div><div><b>${p.name}</b><span>${p.user}</span></div><span class="tag ${p.mode=='ent'?'tag-ent':'tag-learn'}">${p.mode=='ent'?'🎬 ENT':'📚 LEARN'}</span><button class="follow" onclick="this.classList.toggle('on');this.innerText=this.classList.contains('on')?'Following ✓':'Follow'">Follow</button></div>${p.img?`<img class="p-img" src="${p.img}" onerror="this.style.display='none'">`:`<div class="p-img">${p.emoji}</div>`}<div class="p-actions"><span class="${p.liked?'liked':''}" onclick="like(${idx},this)">${p.liked?'❤️':'🤍'} ${p.likes}</span><span>💬 ${p.comments.length}</span><span onclick="showToast('Share ho gaya ↗️')">↗️</span><span style="margin-left:auto" onclick="showToast('Save ho gaya 🔖')">🔖</span></div><div class="p-cap"><b>${p.name}</b> ${p.cap}</div>${p.learn?`<div class="learn-box">📚 <b>Seekho:</b><br>${p.learn.replaceAll('\n','<br>')}</div>`:''}${p.quiz?`<div class="quiz"><b>🧠 Quiz: ${p.quiz.q}</b>${p.quiz.opts.map((o,oi)=>`<button onclick="checkQuiz(this,${oi},${p.quiz.ans})">${o}</button>`).join('')}</div>`:''}<div class="comments">${p.comments.map(c=>`<div class="c-item"><b>${c.u}</b> ${c.t}</div>`).join('')}<input placeholder="Comment likho..." onkeydown="if(event.key==='Enter'){comment(${idx},this)}"></div>`; feed.appendChild(div); });
+  localStorage.setItem('astryx_posts_v3', JSON.stringify(allPosts));
+}
+function checkQuiz(btn,chosen,ans){ if(chosen==ans){ btn.style.background='#14532d'; btn.innerText+=' ✅ Sahi!'; } else { btn.style.background='#7f1d1d'; btn.innerText+=' ❌ Galat'; } }
 function like(i,el){ allPosts[i].liked=!allPosts[i].liked; allPosts[i].likes+=allPosts[i].liked?1:-1; render(); }
 function comment(i,inp){ if(!inp.value.trim()) return; allPosts[i].comments.push({u:'You', t:inp.value}); inp.value=''; render(); }
-function addPost(){
-  let cap=document.getElementById('cap').value.trim();
-  let img=document.getElementById('img').value.trim();
-  let pm=document.getElementById('postMode').value;
-  if(!cap && !img){ alert('Kuch to likho!'); return; }
-  allPosts.unshift({mode:pm, name:'You', user:'@you', emoji: pm=='ent'?'😎':'📚', img:img, cap:cap, likes:0, liked:false, comments:[]});
-  document.getElementById('cap').value=''; document.getElementById('img').value='';
-  setMode(pm); alert('Post ho gaya! 🎉');
-}
+function addPost(){ let cap=document.getElementById('cap').value.trim(); let img=document.getElementById('img').value.trim(); let pm=document.getElementById('postMode').value; if(!cap && !img){ alert('Kuch to likho!'); return; } allPosts.unshift({mode:pm, name:'You', user:'@you', emoji:pm=='ent'?'😎':'📚', img:img, cap:cap, likes:0, liked:false, comments:[]}); document.getElementById('cap').value=''; document.getElementById('img').value=''; setMode(pm); showToast('Post ho gaya! 🎉'); }
 setMode('ent');
 </script>
 </body>
