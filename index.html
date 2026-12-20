@@ -53,7 +53,6 @@ body{background:#000;color:#fff}
 #bottom div.active p{color:#ec4899}
 #reelsView{display:none;max-width:500px;margin:0 auto;padding:0 10px 110px}
 .reel{background:#111;border:1px solid #222;border-radius:16px;height:520px;margin-bottom:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
-.reel .big{font-size:100px;text-align:center;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .reel .info{position:relative;z-index:2}
 .reel .r-actions{position:absolute;right:12px;bottom:80px;display:flex;flex-direction:column;gap:16px;font-size:26px;text-align:center;z-index:2}
 #cameraView{display:none;max-width:500px;margin:0 auto;padding:14px 10px 110px;text-align:center}
@@ -70,60 +69,18 @@ body{background:#000;color:#fff}
 </head>
 <body>
 <div id="top"><b>ASTRYX</b><div class="icons"><span onclick="showView('reels')">🎬</span><span onclick="showView('camera')">📷</span><span>💬</span></div></div>
-
 <div id="homeView">
-<div id="modeBar">
-<button id="btnEnt" class="active-ent" onclick="setMode('ent')">🎬 Entertainment</button>
-<button id="btnLearn" onclick="setMode('learn')">📚 Learning</button>
-</div>
+<div id="modeBar"><button id="btnEnt" class="active-ent" onclick="setMode('ent')">🎬 Entertainment</button><button id="btnLearn" onclick="setMode('learn')">📚 Learning</button></div>
 <div id="modeBanner" class="ent-banner">🎬 Entertainment Mode - Memes, Reels, Funny, Music</div>
 <div id="stories"></div>
-<div id="composer">
-<select id="postMode"><option value="ent">🎬 Entertainment Post</option><option value="learn">📚 Learning Post</option></select>
-<textarea id="cap" placeholder="Kya chal raha hai? Kuch likho..."></textarea>
-<input id="img" placeholder="Photo ka link daalo (optional)">
-<div class="upRow"><button onclick="showView('camera')">📷 Camera</button><button onclick="showView('reels')">🎬 Reels</button><button onclick="pickPhoto()">🖼️ Gallery</button></div>
-<button onclick="addPost()">📤 POST KARO</button>
-</div>
+<div id="composer"><select id="postMode"><option value="ent">🎬 Entertainment Post</option><option value="learn">📚 Learning Post</option></select><textarea id="cap" placeholder="Kya chal raha hai? Kuch likho..."></textarea><input id="img" placeholder="Photo ka link daalo (optional)"><div class="upRow"><button onclick="showView('camera')">📷 Camera</button><button onclick="showView('reels')">🎬 Reels</button><button onclick="pickPhoto()">🖼️ Gallery</button></div><button onclick="addPost()">📤 POST KARO</button></div>
 <div id="feed"></div>
 </div>
-
-<div id="reelsView">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px"><b style="font-size:20px">🎬 Reels</b><button onclick="showView('camera')" style="background:#a855f7;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:800">+ Reel Banao</button></div>
-<div id="reelsList"></div>
-</div>
-
-<div id="cameraView">
-<h2 style="margin-bottom:8px">📷 Camera</h2>
-<p style="color:#aaa;font-size:13px;margin-bottom:10px">Apni photo lo, ya gallery se choose karo</p>
-<video id="cam" autoplay playsinline muted></video>
-<div style="display:flex;gap:8px;justify-content:center">
-<button onclick="openCam()" style="background:#fff;color:#000">📷 Camera On</button>
-<button onclick="takePhoto()" style="background:#ec4899;color:#fff">📸 Photo Lo</button>
-</div>
-<button onclick="pickPhoto()" style="background:#111;color:#fff;border:1px solid #333;width:100%">🖼️ Gallery se Photo Choose Karo</button>
-<input type="file" id="fileInp" accept="image/*" style="display:none" onchange="onFile(this)">
-<div id="preview"></div>
-<p style="color:#888;font-size:12px;margin-top:10px">Photo lene ke baad wo tumhare post me use ho jayegi</p>
-</div>
-
-<div id="profileView">
-<div class="bigAv">😎</div>
-<h2 style="margin-top:10px">You</h2><p style="color:#888">@you • Jammu, India</p>
-<div style="display:flex;justify-content:center;gap:24px;margin:14px 0"><div><b>12</b><br><span style="color:#888;font-size:12px">Posts</span></div><div><b>1.2K</b><br><span style="color:#888;font-size:12px">Followers</span></div><div><b>180</b><br><span style="color:#888;font-size:12px">Following</span></div></div>
-<button style="background:#a855f7;color:#fff;border:0;padding:10px 24px;border-radius:20px;font-weight:800">Edit Profile</button>
-<div class="grid"><div>😎</div><div>🔥</div><div>🎮</div><div>📚</div><div>🎵</div><div>🌸</div></div>
-</div>
-
-<div id="bottom">
-<div class="active" onclick="showView('home',this)"><span>🏠</span><p>Home</p></div>
-<div onclick="showView('reels',this)"><span>🎬</span><p>Reels</p></div>
-<div onclick="showView('camera',this)"><span style="font-size:28px">➕</span><p>Post</p></div>
-<div onclick="showToast('Search jald aayega! 🔍')"><span>🔍</span><p>Search</p></div>
-<div onclick="showView('profile',this)"><span>👤</span><p>Profile</p></div>
-</div>
+<div id="reelsView"><div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px"><b style="font-size:20px">🎬 Reels</b><button onclick="showToast('Nayi reels jald aayengi!')" style="background:#a855f7;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:800">+ Reel</button></div><div id="reelsList"></div></div>
+<div id="cameraView"><h2>📷 Camera</h2><p style="color:#aaa;font-size:13px;margin-bottom:10px">Apni photo lo, ya gallery se choose karo</p><video id="cam" autoplay playsinline muted></video><div style="display:flex;gap:8px;justify-content:center"><button onclick="openCam()" style="background:#fff;color:#000">📷 Camera On</button><button onclick="takePhoto()" style="background:#ec4899;color:#fff">📸 Photo Lo</button></div><button onclick="pickPhoto()" style="background:#111;color:#fff;border:1px solid #333;width:100%">🖼️ Gallery se Photo Choose Karo</button><input type="file" id="fileInp" accept="image/*" style="display:none" onchange="onFile(this)"><div id="preview"></div></div>
+<div id="profileView"><div class="bigAv">😎</div><h2 style="margin-top:10px">You</h2><p style="color:#888">@you • Jammu, India</p><div style="display:flex;justify-content:center;gap:24px;margin:14px 0"><div><b>12</b><br><span style="color:#888;font-size:12px">Posts</span></div><div><b>1.2K</b><br><span style="color:#888;font-size:12px">Followers</span></div><div><b>180</b><br><span style="color:#888;font-size:12px">Following</span></div></div><button style="background:#a855f7;color:#fff;border:0;padding:10px 24px;border-radius:20px;font-weight:800">Edit Profile</button><div class="grid"><div>😎</div><div>🔥</div><div>🎮</div><div>📚</div><div>🎵</div><div>🌸</div></div></div>
+<div id="bottom"><div class="active" onclick="showView('home',this)"><span>🏠</span><p>Home</p></div><div onclick="showView('reels',this)"><span>🎬</span><p>Reels</p></div><div onclick="showView('camera',this)"><span style="font-size:28px">➕</span><p>Post</p></div><div onclick="showToast('Search jald aayega! 🔍')"><span>🔍</span><p>Search</p></div><div onclick="showView('profile',this)"><span>👤</span><p>Profile</p></div></div>
 <div id="toast"></div>
-
 <script>
 let mode='ent';
 let allPosts = JSON.parse(localStorage.getItem('astryx_posts_v3')||'null') || [
@@ -135,15 +92,14 @@ let allPosts = JSON.parse(localStorage.getItem('astryx_posts_v3')||'null') || [
   {mode:'learn', name:'English Daily', user:'@engdaily', emoji:'🇬🇧', img:'', cap:'Aaj ka Word: SERENDIPITY = Bina soche achi cheez mil jana ✨', likes:210, liked:false, comments:[], quiz:{q:'Serendipity ka matlab?', opts:['A) Bina soche achi cheez milna','B) Dukhi hona','C) Gussa hona'], ans:0}}
 ];
 let reelsData=[
-  {user:'@kanav', cap:'Jammu vibes 🔥 #travel #jammu', emoji:'🏔️', likes:'1.2K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'},
-  {user:'@funny_meme', cap:'Ye dekh ke hasi nahi rukegi 😂 #comedy', emoji:'😂', likes:'3.4K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4'},
-  {user:'@codekanav', cap:'Coding 30 sec me sikho 💻 #coding', emoji:'💻', likes:'2.1K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'},
-  {user:'@music_lover', cap:'Ye song suno 🎵 #music', emoji:'🎵', likes:'5.6K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'},
-  {user:'@cricket_fan', cap:'Kya shot mara hai! 🏏 #cricket', emoji:'🏏', likes:'8.9K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'},
-  {user:'@travel_diary', cap:'Pahadon me sukoon 🏔️ #travel', emoji:'✈️', likes:'4.2K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4'},
-  {user:'@gym_bro', cap:'No pain, no gain 💪 #gym', emoji:'💪', likes:'6.7K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4'},
-  {user:'@foodie', cap:'Street food in Jammu 😋 #food', emoji:'🍕', likes:'9.1K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'}
-];
+  {user:'@kanav', cap:'Jammu vibes 🔥 #travel #jammu', likes:'1.2K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'},
+  {user:'@funny_meme', cap:'Ye dekh ke hasi nahi rukegi 😂 #comedy', likes:'3.4K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4'},
+  {user:'@codekanav', cap:'Coding 30 sec me sikho 💻 #coding', likes:'2.1K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'},
+  {user:'@music_lover', cap:'Ye song suno 🎵 #music', likes:'5.6K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'},
+  {user:'@cricket_fan', cap:'Kya shot mara hai! 🏏 #cricket', likes:'8.9K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'},
+  {user:'@travel_diary', cap:'Pahadon me sukoon 🏔️ #travel', likes:'4.2K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4'},
+  {user:'@gym_bro', cap:'No pain, no gain 💪 #gym', likes:'6.7K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4'},
+  {user:'@foodie', cap:'Street food in Jammu 😋 #food', likes:'9.1K', video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'}
 ];
 function showToast(t){ let el=document.getElementById('toast'); el.innerText=t; el.style.display='block'; setTimeout(()=>el.style.display='none',2000); }
 function showView(v, el){
@@ -158,19 +114,17 @@ function showView(v, el){
 }
 function renderReels(){
   let list=document.getElementById('reelsList'); list.innerHTML='';
-  reelsData.forEach((r,i)=>{
-    let d=document.createElement('div'); d.className='reel'; d.style.background=`linear-gradient(180deg, ${r.color}, #000)`;
-    d.innerHTML=`<div class="big">${r.emoji}</div><div class="r-actions"><span onclick="this.innerText='❤️';showToast('Reel liked! ❤️')">🤍<br><span style="font-size:12px">${r.likes}K</span></span><span onclick="showToast('Comment kholo 💬')">💬</span><span onclick="showToast('Reel share ho gaya ↗️')">↗️</span><span>➕</span></div><div class="info"><b>${r.user}</b><p style="margin-top:4px;font-size:14px">${r.cap}</p><p style="font-size:12px;color:#aaa;margin-top:4px">🎵 Original Audio • Follow karo</p></div>`;
+  reelsData.forEach((r)=>{
+    let d=document.createElement('div'); d.className='reel';
+    d.innerHTML=`<video src="${r.video}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onclick="this.paused?this.play():this.pause()"></video><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.8))"></div><div class="r-actions"><span onclick="this.innerText='❤️';showToast('Reel liked! ❤️')">🤍<br><span style="font-size:12px">${r.likes}</span></span><span onclick="showToast('Comment kholo 💬')">💬<br><span style="font-size:12px">234</span></span><span onclick="showToast('Reel share ho gaya ↗️')">↗️</span><span>➕</span></div><div class="info"><b>${r.user}</b><p style="margin-top:4px;font-size:14px">${r.cap}</p><p style="font-size:12px;color:#aaa;margin-top:4px">🎵 Original Audio • Video pe tap karo rokne ke liye</p></div>`;
     list.appendChild(d);
   });
 }
-async function openCam(){
-  try{ let s=await navigator.mediaDevices.getUserMedia({video:true}); document.getElementById('cam').srcObject=s; showToast('Camera on ho gaya 📷'); }catch(e){ showToast('Camera permission do ya Gallery use karo'); }
-}
-function takePhoto(){ let v=document.getElementById('cam'); if(!v.srcObject){ showToast('Pehle Camera On karo'); return; } let c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); let url=c.toDataURL('image/png'); document.getElementById('preview').innerHTML=`<img src="${url}" style="width:100%;border-radius:12px;margin-top:10px"><button onclick="usePhoto('${url}')" style="background:#22c55e;color:#fff;width:100%">✅ Is Photo se Post Banao</button>`; }
+async function openCam(){ try{ let s=await navigator.mediaDevices.getUserMedia({video:true}); document.getElementById('cam').srcObject=s; showToast('Camera on ho gaya 📷'); }catch(e){ showToast('Camera permission do ya Gallery use karo'); } }
+function takePhoto(){ let v=document.getElementById('cam'); if(!v.srcObject){ showToast('Pehle Camera On karo'); return; } let c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); let url=c.toDataURL('image/png'); document.getElementById('preview').innerHTML=`<img src="${url}" style="width:100%;border-radius:12px;margin-top:10px"><button onclick="usePhoto()" style="background:#22c55e;color:#fff;width:100%">✅ Is Photo se Post Banao</button>`; window._lastPhoto=url; }
 function pickPhoto(){ document.getElementById('fileInp').click(); }
-function onFile(inp){ let f=inp.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ document.getElementById('preview').innerHTML=`<img src="${e.target.result}" style="width:100%;border-radius:12px;margin-top:10px"><p style="color:#22c55e;margin-top:6px">Photo ready hai! Ab Post pe ja ke Post Karo</p>`; document.getElementById('img').value=e.target.result; showView('home'); showToast('Photo select ho gayi! Ab Post Karo'); }; r.readAsDataURL(f); }
-function usePhoto(url){ document.getElementById('img').value=url; showView('home'); showToast('Photo post me lag gayi!'); }
+function onFile(inp){ let f=inp.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ document.getElementById('preview').innerHTML=`<img src="${e.target.result}" style="width:100%;border-radius:12px;margin-top:10px"><p style="color:#22c55e;margin-top:6px">Photo ready hai!</p>`; document.getElementById('img').value=e.target.result; showView('home'); showToast('Photo select ho gayi! Ab Post Karo'); }; r.readAsDataURL(f); }
+function usePhoto(){ document.getElementById('img').value=window._lastPhoto; showView('home'); showToast('Photo post me lag gayi!'); }
 function setMode(m){ mode=m; document.getElementById('btnEnt').className=m=='ent'?'active-ent':''; document.getElementById('btnLearn').className=m=='learn'?'active-learn':''; document.getElementById('modeBanner').className=m=='ent'?'ent-banner':'learn-banner'; document.getElementById('modeBanner').innerText=m=='ent'?'🎬 Entertainment Mode - Memes, Reels, Funny, Music':'📚 Learning Mode - Coding, English, GK, Study Tips'; document.getElementById('postMode').value=m; render(); }
 function render(){
   document.getElementById('stories').innerHTML = mode=='ent' ? `<div class="story"><div class="c you">😎</div><p>You</p></div><div class="story"><div class="c">🔥</div><p>memes</p></div><div class="story"><div class="c">🎵</div><p>music</p></div><div class="story"><div class="c">🎮</div><p>gaming</p></div>` : `<div class="story"><div class="c">💻</div><p>Coding</p></div><div class="story"><div class="c">🇬🇧</div><p>English</p></div><div class="story"><div class="c">🧠</div><p>GK</p></div>`;
