@@ -6,23 +6,23 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#000;color:#fff}
-#top{padding:12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
+#top{padding:12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;position:sticky;top:0;background:#000;z-index:10}
 #top b{font-size:22px;color:#ec4899}
 #top a{color:#fff;text-decoration:none;font-size:14px;border:1px solid #333;padding:7px 12px;border-radius:20px}
 .reel{height:520px;max-width:480px;margin:12px auto;position:relative;border-radius:16px;overflow:hidden;background:#111;border:1px solid #222}
-.reel video{width:100%;height:100%;object-fit:cover}
-.reel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.info{position:absolute;bottom:14px;left:12px;right:60px;z-index:2}
-.actions{position:absolute;right:10px;bottom:70px;display:flex;flex-direction:column;gap:16px;font-size:28px;text-align:center;z-index:2}
+.reel .pic{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
+.reel video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1;display:none}
+.playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:70px;z-index:3;cursor:pointer}
+.info{position:absolute;bottom:14px;left:12px;right:60px;z-index:4}
+.actions{position:absolute;right:10px;bottom:70px;display:flex;flex-direction:column;gap:16px;font-size:28px;text-align:center;z-index:4}
 #bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #222}
 #bottom a{color:#aaa;text-decoration:none;text-align:center;font-size:12px}
 #bottom a.active{color:#ec4899}
-#note{text-align:center;padding:8px;color:#aaa;font-size:13px}
 </style>
 </head>
 <body>
 <div id="top"><b>🎬 ASTRYX Reels</b><a href="index.html">🏠 Home</a></div>
-<div id="note">👇 Video pe TAP karo chalane ke liye • Scroll karke neeche jao</div>
+<div style="text-align:center;padding:8px;color:#aaa;font-size:13px">▶️ Photo pe TAP karo video chalane ke liye</div>
 <div id="list"></div>
 <div style="height:70px"></div>
 <div id="bottom"><a href="index.html">🏠<br>Home</a><a class="active" href="reels.html">🎬<br>Reels</a><a href="index.html">👤<br>Profile</a></div>
@@ -36,11 +36,17 @@ let reels=[
  {user:'@gym_bro', cap:'No pain no gain 💪', likes:'6.7K', video:'https://www.w3schools.com/html/movie.mp4', img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600'}
 ];
 let list=document.getElementById('list');
-reels.forEach(r=>{
+reels.forEach((r,i)=>{
  let d=document.createElement('div'); d.className='reel';
- d.innerHTML=`<img src="${r.img}"><video src="${r.video}" muted loop playsinline preload="metadata" onclick="this.play()"></video><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85))"></div><div class="actions"><span onclick="this.innerText='❤️'">🤍<br><span style="font-size:12px">${r.likes}</span></span><span>💬</span><span>↗️</span></div><div class="info"><b>${r.user}</b><p style="margin-top:5px">${r.cap}</p><p style="font-size:12px;color:#ddd;margin-top:4px">▶️ Video chalane ke liye photo pe TAP karo</p></div>`;
+ d.innerHTML=`<video id="v${i}" src="${r.video}" muted loop playsinline></video><img class="pic" id="p${i}" src="${r.img}"><div class="playbtn" id="b${i}" onclick="playReel(${i})">▶️</div><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85));z-index:3;pointer-events:none"></div><div class="actions"><span onclick="this.innerText='❤️'">🤍<br><span style="font-size:12px">${r.likes}</span></span><span>💬</span><span>↗️</span></div><div class="info"><b>${r.user}</b><p style="margin-top:5px">${r.cap}</p><p style="font-size:12px;color:#ddd;margin-top:4px">🎵 Original Audio</p></div>`;
  list.appendChild(d);
 });
+function playReel(i){
+ let v=document.getElementById('v'+i);
+ let p=document.getElementById('p'+i);
+ let b=document.getElementById('b'+i);
+ v.style.display='block'; p.style.display='none'; b.style.display='none'; v.play();
+}
 </script>
 </body>
 </html>
